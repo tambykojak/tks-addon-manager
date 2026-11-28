@@ -228,17 +228,31 @@ button.expand[aria-expanded="true"] .chevron {
   margin-top: 8px;
 }
 
-.features,
-.commands,
+.about {
+  margin-top: 14px;
+}
+
+.about ul,
+.about ol,
 .release-notes ul {
-  margin: 0;
+  margin: 8px 0 0;
   padding-left: 18px;
 }
 
-.features li,
-.commands li,
+.about li,
 .release-notes li {
   margin: 4px 0;
+}
+
+.expand-panel .about h2,
+.expand-panel .about h3,
+.expand-panel .about h4 {
+  margin: 14px 0 6px;
+  color: #f3ecdf;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .expand-panel code {
@@ -557,4 +571,17 @@ button.version.on {
   color: #f2c14e;
   font-size: 18px;
   font-weight: 600;
+}
+
+.addon-page-header .one-liner {
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.addon-page-header .one-liner.missing {
+  font-style: italic;
 }

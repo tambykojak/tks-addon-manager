@@ -203,7 +203,7 @@ function Addon.OpenColorPicker(color, onChanged)
 end
 
 local function PrintHelp()
-	print("|cff33ccff[DevUtils]|r /du — open DevUtils")
+	print("|cff33ccff[DevUtils]|r /du — open Dev Utilities")
 	print("|cff33ccff[DevUtils]|r /du explore — texture viewer")
 	print("|cff33ccff[DevUtils]|r /du compose — composition tools")
 	print("|cff33ccff[DevUtils]|r /du panel — Compose → Panel")

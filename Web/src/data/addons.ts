@@ -15,9 +15,7 @@ export type Addon = {
   publicName: string;
   version: string;
   oneLiner: string;
-  description: string;
-  features: string[];
-  commands: string[];
+  about: string;
   releases: Release[];
   icon: string | null;
   screenshot: string | null;
@@ -36,18 +34,26 @@ function versionOf(tocPath: string): string {
   return "";
 }
 
-function parseConfig(text: string): {
-  publicName: string;
-  oneLiner: string;
-  description: string;
-  features: string[];
-  commands: string[];
-} {
+function parseConfig(text: string): { publicName: string; oneLiner: string; about: string } {
   const clean = text.replace(/^\uFEFF/, "");
-  const [header, body = ""] = clean.split(/\r?\n---\r?\n/);
+  const lines = clean.split(/\r?\n/);
+  const header: string[] = [];
+  let body: string[] | null = null;
+  for (const line of lines) {
+    if (body === null) {
+      if (line.trim() === "---") {
+        body = [];
+        continue;
+      }
+      header.push(line);
+    } else {
+      body.push(line);
+    }
+  }
+
   let publicName = "";
   let oneLiner = "";
-  for (const line of header.split(/\r?\n/)) {
+  for (const line of header) {
     const split = line.indexOf(":");
     if (split === -1) continue;
     const key = line.slice(0, split).trim();
@@ -56,50 +62,7 @@ function parseConfig(text: string): {
     if (key === "oneLiner" && !oneLiner) oneLiner = value;
   }
 
-  type Section = "description" | "features" | "commands" | "release";
-  let section: Section = "description";
-  const paragraphs: string[] = [];
-  let paragraph: string[] = [];
-  const features: string[] = [];
-  const commands: string[] = [];
-
-  const flush = () => {
-    const text = paragraph.join(" ").trim();
-    if (text) paragraphs.push(text);
-    paragraph = [];
-  };
-
-  for (const raw of body.split(/\r?\n/)) {
-    const line = raw.trim();
-    const heading = line.match(/^##\s+(.+)$/);
-    if (heading) {
-      if (section === "description") flush();
-      const name = heading[1].trim().toLowerCase();
-      if (name === "features") section = "features";
-      else if (name === "commands") section = "commands";
-      else section = "release";
-      continue;
-    }
-    if (line.startsWith("- ")) {
-      const item = line.slice(2).trim();
-      if (!item) continue;
-      if (section === "features") features.push(item);
-      else if (section === "commands") commands.push(item);
-      else if (section === "description") {
-        flush();
-        paragraphs.push(item);
-      }
-      continue;
-    }
-    if (!line) {
-      if (section === "description") flush();
-      continue;
-    }
-    if (section === "description") paragraph.push(line);
-  }
-  if (section === "description") flush();
-
-  return { publicName, oneLiner, description: paragraphs.join("\n\n"), features, commands };
+  return { publicName, oneLiner, about: (body ?? []).join("\n").trim() };
 }
 
 function parseReleases(text: string): Release[] {
@@ -135,7 +98,7 @@ export function loadAddons(): Addon[] {
       const releasePath = resolve(dir, "RELEASE.md");
       const config = existsSync(configPath)
         ? parseConfig(readFileSync(configPath, "utf8"))
-        : { publicName: "", oneLiner: "", description: "", features: [], commands: [] };
+        : { publicName: "", oneLiner: "", about: "" };
       const version = versionOf(resolve(dir, `${name}.toc`));
       const iconFile = resolve(sitePublic, "icons", `${name}.png`);
       const shotFile = resolve(sitePublic, "screenshots", `${name}.png`);
@@ -146,9 +109,7 @@ export function loadAddons(): Addon[] {
         publicName: config.publicName || name,
         version,
         oneLiner: config.oneLiner,
-        description: config.description,
-        features: config.features,
-        commands: config.commands,
+        about: config.about,
         releases: existsSync(releasePath) ? parseReleases(readFileSync(releasePath, "utf8")) : [],
         icon: existsSync(iconFile) ? `/icons/${name}.png` : null,
         screenshot: existsSync(shotFile) ? `/screenshots/${name}.png` : null,

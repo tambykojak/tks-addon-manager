@@ -1,11 +1,11 @@
 ---
-description: Every addon keeps a tkam.config; the one-liner, description, features, and commands are read from it
+description: Every addon keeps a tkam.config; the one-liner and markdown body are read from it
 alwaysApply: true
 ---
 
 # Addon listing — tkam.config
 
-Every addon under `Addons/<Name>/` has a `tkam.config`. TKAM and the site read the public name, one-liner, icon, description, features, and commands from this file. Do not invent those in TKAM or on the site, and do not put the one-liner, description, features, or commands in the TOC.
+Every addon under `Addons/<Name>/` has a `tkam.config`. TKAM and the site read the public name, one-liner, icon, and markdown body from this file. Do not invent those in TKAM or on the site, and do not put the one-liner or the body in the TOC.
 
 ## File
 
@@ -18,21 +18,14 @@ icon: icon.png
 
 Gray items with a vendor price sell when you open a vendor.
 
-## Features
-
 - The ledger lists each sale and what it was worth.
-
-## Commands
-
-- `/jm` opens the ledger.
 ```
 
 - `publicName`, `oneLiner`, and `icon` are single lines. `icon` is a path relative to the addon folder, usually `icon.png`.
 - `publicName` is the name players see. Spaces and punctuation are fine, including `?`. Leave it blank and the folder name is used. The folder name is the addon identity (`Addons/JunkMaster`, `JunkMaster.toc`) and cannot contain `\ / : * ? " < > |`.
 - `## Title` in the TOC is that same public name, so the game's addon list matches. When `publicName` is blank, `## Title` is the folder name.
-- `oneLiner` is one sentence. The detail page shows that sentence under the heading One Liner.
-- A line that is only `---` ends the header. The prose after it, up to the first `##` heading, is the description.
-- `## Features` lists what the player can do. `## Commands` lists the slash commands. Each item is a `- ` line. A bullet only counts when it sits under that heading.
+- `oneLiner` is one sentence. The detail page shows that sentence under the title.
+- A line that is only `---` ends the header. Everything after it is markdown, shown as written. Headings, lists, and `` `code` `` are markdown. There is no description, features, or commands section. When that markdown is empty, the detail page shows a placeholder.
 - Do not list `tkam.config` in the TOC. The client loads only the files the TOC names.
 
 ## TOC

@@ -235,6 +235,22 @@ h1 {
   font-size: 22px;
 }
 
+.about {
+  margin-top: 8px;
+}
+
+.about h2,
+.about h3,
+.about h4 {
+  margin: 18px 0 6px;
+  font-size: 18px;
+}
+
+.about ul,
+.about ol {
+  margin: 8px 0 0;
+}
+
 .button {
   display: inline-block;
   padding: 7px 14px;
@@ -282,6 +298,22 @@ h1 {
   width: 72px;
   height: 72px;
   border-radius: 12px;
+}
+
+.addon-top h1 {
+  margin-bottom: 4px;
+}
+
+.addon-top .one-liner {
+  max-width: 62ch;
+  margin: 0;
+  color: #cfc6b6;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.addon-top .one-liner.missing {
+  color: #a89f90;
 }
 
 .addon-sheet {
