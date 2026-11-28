@@ -3,11 +3,17 @@ name: TKAM build
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "tkam-v*"
 
 permissions:
   contents: write
+
+concurrency:
+  group: tkam-build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   build:
@@ -54,6 +60,7 @@ jobs:
         working-directory: TKAM
         run: pnpm install --frozen-lockfile
 
+      # Packaging bundles Outputs/, so every addon is built first.
       - name: Build addons into Outputs/
         working-directory: TKAM
         env:
