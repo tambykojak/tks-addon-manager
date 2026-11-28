@@ -1,23 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import type { AddonInfo } from "./api";
-
-function inlineMarkdown(text: string): ReactNode[] {
-  const nodes: ReactNode[] = [];
-  const pattern = /`([^`]+)`|\*\*([^*]+)\*\*/g;
-  let last = 0;
-  let match: RegExpExecArray | null;
-  let key = 0;
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > last) nodes.push(text.slice(last, match.index));
-    if (match[1] !== undefined) nodes.push(<code key={key}>{match[1]}</code>);
-    else nodes.push(<strong key={key}>{match[2]}</strong>);
-    key += 1;
-    last = match.index + match[0].length;
-  }
-  if (last < text.length) nodes.push(text.slice(last));
-  return nodes;
-}
+import { inlineMarkdown, Markdown } from "./markdown";
 
 export function AddonDetail({ addon }: { addon: AddonInfo }) {
   const [view, setView] = useState<"about" | "releases">("about");
@@ -35,7 +19,7 @@ export function AddonDetail({ addon }: { addon: AddonInfo }) {
             setPicked(null);
           }}
         >
-          Description
+          About
         </button>
         <div className="releases">
           <div>
@@ -75,42 +59,12 @@ export function AddonDetail({ addon }: { addon: AddonInfo }) {
     );
   }
 
-  const paragraphs = addon.description?.split(/\n{2,}/).filter((part) => part.length > 0) ?? [];
-  const commands = addon.commands ?? [];
-
   return (
     <div className="expand-panel">
-      <h3>One Liner</h3>
-      {addon.oneLiner ? (
-        <p>{addon.oneLiner}</p>
+      {addon.about ? (
+        <Markdown source={addon.about} />
       ) : (
-        <p className="prompt">No one-liner in tkam.config.</p>
-      )}
-      <h3>Description</h3>
-      {paragraphs.length > 0 ? (
-        paragraphs.map((paragraph, index) => <p key={index}>{inlineMarkdown(paragraph)}</p>)
-      ) : (
-        <p className="prompt">No description in tkam.config.</p>
-      )}
-      <h3>Features</h3>
-      {addon.features.length > 0 ? (
-        <ul className="features">
-          {addon.features.map((feature) => (
-            <li key={feature}>{inlineMarkdown(feature)}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="prompt">No features in tkam.config.</p>
-      )}
-      <h3>Commands</h3>
-      {commands.length > 0 ? (
-        <ul className="commands">
-          {commands.map((command) => (
-            <li key={command}>{inlineMarkdown(command)}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="prompt">No commands in tkam.config.</p>
+        <p className="prompt">No details in tkam.config.</p>
       )}
       <button type="button" className="link" onClick={() => setView("releases")}>
         Release notes
@@ -144,6 +98,11 @@ export function AddonPage({ addon, onBack }: { addon: AddonInfo; onBack: () => v
         )}
         <div className="info">
           <span className="name">{addon.publicName}</span>
+          {addon.oneLiner ? (
+            <span className="one-liner">{addon.oneLiner}</span>
+          ) : (
+            <span className="one-liner missing">No one-liner in tkam.config.</span>
+          )}
         </div>
       </header>
       <div className={addon.screenshotPath ? "addon-page-body" : "addon-page-body single"}>

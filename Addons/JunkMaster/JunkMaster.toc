@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: JunkMaster
+## Title: Junk Master
 ## Version: 0.3.3
 ## SavedVariables: JunkMasterDB
 

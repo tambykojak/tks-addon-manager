@@ -17,13 +17,9 @@ pub struct AddonInfo {
     version: Option<String>,
     /// One sentence from `oneLiner` in `tkam.config`.
     one_liner: Option<String>,
-    /// Prose after `---` in `tkam.config`, before the section headings.
-    description: Option<String>,
-    /// Bullets under `## Features` in `tkam.config`, in file order.
-    features: Vec<String>,
-    /// Bullets under `## Commands` in `tkam.config`, in file order.
-    commands: Vec<String>,
-    /// Release notes, newest first, as written in `tkam.config`.
+    /// Markdown after `---` in `tkam.config`, as written.
+    about: Option<String>,
+    /// Release notes, newest first. The config body is markdown and does not carry these.
     releases: Vec<ReleaseNote>,
     /// Absolute path to the icon named in `tkam.config`, when that file exists.
     icon_path: Option<String>,
@@ -272,9 +268,7 @@ fn read_addon_dirs(root: &Path) -> Result<Vec<AddonInfo>, String> {
                 public_name,
                 version,
                 one_liner: config.one_liner,
-                description: config.description,
-                features: config.features,
-                commands: config.commands,
+                about: config.about,
                 releases: config.releases,
                 icon_path,
                 screenshot_path,
@@ -288,7 +282,7 @@ fn read_addon_dirs(root: &Path) -> Result<Vec<AddonInfo>, String> {
 }
 
 /// `## Version` from `<name>.toc`, or the first `.toc` in the folder.
-/// Public name, one-liner, icon, description, features, and commands come from `tkam.config`.
+/// Public name, one-liner, icon, and markdown body come from `tkam.config`.
 fn read_version(dir: &Path, name: &str) -> Option<String> {
     let preferred = dir.join(format!("{name}.toc"));
     let toc = if preferred.is_file() {
@@ -328,9 +322,7 @@ struct TkamConfig {
     public_name: Option<String>,
     one_liner: Option<String>,
     icon: Option<String>,
-    description: Option<String>,
-    features: Vec<String>,
-    commands: Vec<String>,
+    about: Option<String>,
     releases: Vec<ReleaseNote>,
 }
 
@@ -341,8 +333,7 @@ fn read_tkam_config(dir: &Path) -> TkamConfig {
 }
 
 /// Header lines are `key: value` until a line that is only `---`.
-/// The body is the description, then `## Features` and `## Commands`.
-/// Any other `## ` heading starts a release, and its `- ` lines are that version's notes.
+/// Everything after that line is markdown, kept as written.
 fn parse_tkam_config(text: &str) -> TkamConfig {
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let mut public_name = None;
@@ -375,106 +366,20 @@ fn parse_tkam_config(text: &str) -> TkamConfig {
         }
     }
 
-    let (description, features, commands, releases) = parse_about_body(&body.join("\n"));
+    let about_text = body.join("\n").trim().to_string();
+    let about = if about_text.is_empty() {
+        None
+    } else {
+        Some(about_text)
+    };
 
     TkamConfig {
         public_name,
         one_liner,
         icon,
-        description,
-        features,
-        commands,
-        releases,
+        about,
+        releases: Vec::new(),
     }
-}
-
-#[derive(Clone, Copy, PartialEq)]
-enum AboutSection {
-    Description,
-    Features,
-    Commands,
-    Release,
-}
-
-/// Description prose comes first. `## Features` and `## Commands` name those
-/// lists, and only `- ` lines under that heading belong to it. Any other
-/// `## ` heading starts a release.
-fn parse_about_body(body: &str) -> (Option<String>, Vec<String>, Vec<String>, Vec<ReleaseNote>) {
-    let mut paragraphs: Vec<String> = Vec::new();
-    let mut line_buf: Vec<&str> = Vec::new();
-    let mut features = Vec::new();
-    let mut commands = Vec::new();
-    let mut releases: Vec<ReleaseNote> = Vec::new();
-    let mut section = AboutSection::Description;
-
-    for line in body.lines() {
-        let trimmed = line.trim();
-        if let Some(heading) = trimmed.strip_prefix("## ") {
-            if section == AboutSection::Description && !line_buf.is_empty() {
-                paragraphs.push(line_buf.join(" "));
-                line_buf.clear();
-            }
-            let heading = heading.trim();
-            if heading.is_empty() {
-                continue;
-            }
-            if heading.eq_ignore_ascii_case("features") {
-                section = AboutSection::Features;
-            } else if heading.eq_ignore_ascii_case("commands") {
-                section = AboutSection::Commands;
-            } else {
-                releases.push(ReleaseNote {
-                    version: heading.to_string(),
-                    notes: Vec::new(),
-                });
-                section = AboutSection::Release;
-            }
-            continue;
-        }
-        if let Some(item) = trimmed.strip_prefix("- ") {
-            let item = item.trim();
-            if item.is_empty() {
-                continue;
-            }
-            match section {
-                AboutSection::Features => features.push(item.to_string()),
-                AboutSection::Commands => commands.push(item.to_string()),
-                AboutSection::Release => {
-                    if let Some(release) = releases.last_mut() {
-                        release.notes.push(item.to_string());
-                    }
-                }
-                AboutSection::Description => {
-                    if !line_buf.is_empty() {
-                        paragraphs.push(line_buf.join(" "));
-                        line_buf.clear();
-                    }
-                    paragraphs.push(item.to_string());
-                }
-            }
-            continue;
-        }
-        if trimmed.is_empty() {
-            if section == AboutSection::Description && !line_buf.is_empty() {
-                paragraphs.push(line_buf.join(" "));
-                line_buf.clear();
-            }
-            continue;
-        }
-        if section == AboutSection::Description {
-            line_buf.push(trimmed);
-        }
-    }
-
-    if section == AboutSection::Description && !line_buf.is_empty() {
-        paragraphs.push(line_buf.join(" "));
-    }
-
-    let description = {
-        let text = paragraphs.join("\n\n");
-        if text.is_empty() { None } else { Some(text) }
-    };
-    (description, features, commands, releases)
 }
 
 /// `icon` in the config is relative to the addon folder. Paths that leave that folder are ignored.
@@ -498,7 +403,7 @@ mod tests {
     #[test]
     fn parses_header_and_markdown_body() {
         let text = "\
-publicName: JunkMaster
+publicName: Junk Master
 oneLiner: Sells junk.
 icon: icon.png
 
@@ -506,97 +411,41 @@ icon: icon.png
 
 Sells gray items.
 
-## Features
-
-- One
-- Two
-
-## Commands
-
-- `/jm` opens the ledger.
+- Keeps a ledger
 ";
         let cfg = parse_tkam_config(text);
-        assert_eq!(cfg.public_name.as_deref(), Some("JunkMaster"));
+        assert_eq!(cfg.public_name.as_deref(), Some("Junk Master"));
         assert_eq!(cfg.one_liner.as_deref(), Some("Sells junk."));
         assert_eq!(cfg.icon.as_deref(), Some("icon.png"));
-        assert_eq!(cfg.description.as_deref(), Some("Sells gray items."));
-        assert_eq!(cfg.features, vec!["One".to_string(), "Two".to_string()]);
-        assert_eq!(cfg.commands, vec!["`/jm` opens the ledger.".to_string()]);
+        assert_eq!(
+            cfg.about.as_deref(),
+            Some("Sells gray items.\n\n- Keeps a ledger")
+        );
         assert!(cfg.releases.is_empty());
     }
 
     #[test]
-    fn parses_release_notes_after_features() {
+    fn headings_stay_in_the_markdown() {
         let text = "\
-publicName: JunkMaster
-oneLiner: Sells junk.
+publicName: Junk Master
 
 ---
 
-Sells gray items.
+## Ledger
 
-## Features
-
-- Keeps a ledger
-
-## Commands
-
-- `/jm` opens the ledger.
-
-## 0.3.3
-- Sells gray items at a vendor
-
-## 0.3.2
-- First ledger
+- One
 ";
         let cfg = parse_tkam_config(text);
-        assert_eq!(cfg.features, vec!["Keeps a ledger".to_string()]);
-        assert_eq!(cfg.commands, vec!["`/jm` opens the ledger.".to_string()]);
-        assert_eq!(cfg.releases.len(), 2);
-        assert_eq!(cfg.releases[0].version, "0.3.3");
-        assert_eq!(
-            cfg.releases[0].notes,
-            vec!["Sells gray items at a vendor".to_string()]
-        );
-        assert_eq!(cfg.releases[1].version, "0.3.2");
-        assert_eq!(cfg.releases[1].notes, vec!["First ledger".to_string()]);
+        assert_eq!(cfg.about.as_deref(), Some("## Ledger\n\n- One"));
     }
 
     #[test]
-    fn missing_separator_has_no_description() {
+    fn missing_separator_has_no_about() {
         let cfg = parse_tkam_config("publicName: Wen Ding?\n");
         assert_eq!(cfg.public_name.as_deref(), Some("Wen Ding?"));
         let blank = parse_tkam_config("publicName:\n");
         assert!(blank.public_name.is_none());
-        assert!(cfg.description.is_none());
-        assert!(cfg.features.is_empty());
-        assert!(cfg.commands.is_empty());
-    }
-
-    #[test]
-    fn bullets_outside_a_heading_are_not_features() {
-        let text = "\
-publicName: JunkMaster
-oneLiner: Sells junk.
-
----
-
-Sells gray items.
-
-- Not a feature
-
-## Features
-
-- A feature
-";
-        let cfg = parse_tkam_config(text);
-        assert_eq!(
-            cfg.description.as_deref(),
-            Some("Sells gray items.\n\nNot a feature")
-        );
-        assert_eq!(cfg.features, vec!["A feature".to_string()]);
-        assert!(cfg.commands.is_empty());
-        assert!(cfg.releases.is_empty());
+        assert!(cfg.about.is_none());
     }
 }
 

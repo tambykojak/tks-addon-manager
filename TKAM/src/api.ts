@@ -10,9 +10,8 @@ export type AddonInfo = {
   publicName: string;
   version: string | null;
   oneLiner: string | null;
-  description: string | null;
-  features: string[];
-  commands: string[];
+  /** Markdown after `---` in `tkam.config`. */
+  about: string | null;
   releases: ReleaseNote[];
   iconPath: string | null;
   screenshotPath: string | null;

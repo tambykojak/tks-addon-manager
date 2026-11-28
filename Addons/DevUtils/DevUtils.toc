@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: DevUtils
+## Title: Dev Utilities
 ## Version: 0.2.0
 ## SavedVariables: DevUtilsDB
 

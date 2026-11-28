@@ -1679,7 +1679,7 @@ local function CreatePanel()
 
 	frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 	frame.title:SetPoint("TOP", 0, -16)
-	frame.title:SetText("DevUtils")
+	frame.title:SetText("Dev Utilities")
 
 	frame.close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
 	frame.close:SetPoint("TOPRIGHT", -4, -4)

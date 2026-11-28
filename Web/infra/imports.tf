@@ -42,3 +42,13 @@ import {
   to = aws_route53_record.cert["tkmm.gg"]
   id = "Z07684061Y1614B6FDOO2__32174bbaba7b9442eaf57ccc04c99715.tkmm.gg_CNAME"
 }
+
+import {
+  to = aws_route53_record.site_ipv4
+  id = "Z07684061Y1614B6FDOO2_tkmm.gg_A"
+}
+
+import {
+  to = aws_route53_record.site_ipv6
+  id = "Z07684061Y1614B6FDOO2_tkmm.gg_AAAA"
+}

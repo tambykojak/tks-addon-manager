@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: MobLedger
+## Title: Mob Ledger
 ## Version: 0.3.10
 ## SavedVariables: MobLedgerDB
 
