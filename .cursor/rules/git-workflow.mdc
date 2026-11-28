@@ -40,4 +40,4 @@ Two agents do not both edit `Common/`, `Libs/`, `Scripts/`, `TKAM/`, `Web/`, or 
 - Do not force-push `main`, hard-reset, or skip hooks.
 - Leave out secrets, signing keys, `node_modules`, Rust `target`, `dist`, and Terraform state.
 
-`TKAM/` or `Web/` needs `npm install` before you run it. An addon change does not. If the push fails, stop and say what blocked it.
+`TKAM/` or `Web/` needs `pnpm install` before you run it. An addon change does not. If the push fails, stop and say what blocked it.

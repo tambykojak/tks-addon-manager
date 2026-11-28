@@ -27,9 +27,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: TKAM/package.json
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: pnpm
+          cache-dependency-path: TKAM/pnpm-lock.yaml
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -46,13 +52,13 @@ jobs:
 
       - name: Install dependencies
         working-directory: TKAM
-        run: npm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build addons into Outputs/
         working-directory: TKAM
         env:
           TKAM_BASH: ${{ matrix.bash }}
-        run: npm run bundle-addons
+        run: pnpm bundle-addons
 
       - uses: tauri-apps/tauri-action@v0
         env:

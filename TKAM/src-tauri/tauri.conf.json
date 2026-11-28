@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "identifier": "tkmm",
   "build": {
-    "beforeDevCommand": "npm run vite:dev",
+    "beforeDevCommand": "pnpm vite:dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run vite:build",
+    "beforeBuildCommand": "pnpm vite:build",
     "frontendDist": "../dist"
   },
   "app": {

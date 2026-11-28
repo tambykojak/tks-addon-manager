@@ -1,5 +1,5 @@
 // Uploads Web/dist to the bucket from Web/infra and clears the CloudFront cache.
-// Run after terraform apply. npm run deploy builds first.
+// Run after terraform apply. pnpm run deploy builds first.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
