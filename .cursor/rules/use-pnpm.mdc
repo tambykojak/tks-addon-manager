@@ -1,0 +1,28 @@
+---
+description: Use pnpm, never npm, for TKAM and Web
+alwaysApply: true
+---
+
+# Use pnpm
+
+`TKAM/` and `Web/` use pnpm. Each has a `pnpm-lock.yaml` and a `packageManager` field in `package.json`. Do not run npm or npx here, and do not commit a `package-lock.json`.
+
+## When someone says npm
+
+Read it as pnpm and run the pnpm command. Do not stop to ask.
+
+| Said | Run |
+| --- | --- |
+| `npm install` / `npm ci` | `pnpm install` |
+| `npm install <pkg>` | `pnpm add <pkg>` |
+| `npm install -D <pkg>` | `pnpm add -D <pkg>` |
+| `npm uninstall <pkg>` | `pnpm remove <pkg>` |
+| `npm run <script>` | `pnpm <script>` |
+| `npx <pkg>` | `pnpm dlx <pkg>`, or `pnpm exec <bin>` for an installed binary |
+| `npm exec` | `pnpm exec` |
+
+## Writing commands
+
+Scripts, configs, CI, docs, and rules use pnpm too. Inside `package.json` scripts, call another script as `pnpm <script>`, not `npm run <script>`.
+
+A script whose name is also a pnpm command needs `run`. `Web` has a `deploy` script, so use `pnpm run deploy`; `pnpm deploy` is pnpm's own command.
