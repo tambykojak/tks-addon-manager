@@ -7,6 +7,16 @@ on:
       - main
     tags:
       - "tkam-v*"
+    # Skip main/web-only pushes. Tag and manual runs still need a matching
+    # path change on the tagged commit (or use workflow_dispatch).
+    paths:
+      - "TKAM/**"
+      - "Addons/**"
+      - "Common/**"
+      - "Libs/**"
+      - "Scripts/wowf-addons-*.sh"
+      - "Scripts/wowf-vendor-common.sh"
+      - ".github/workflows/tkam-build.yml"
 
 permissions:
   contents: write
