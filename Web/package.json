@@ -2,15 +2,19 @@
   "name": "tkam-site",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.33.4",
   "scripts": {
     "predev": "node scripts/pack.mjs",
     "prebuild": "node scripts/pack.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "npm run build && node scripts/deploy.mjs"
+    "deploy": "pnpm build && node scripts/deploy.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
   }
 }
