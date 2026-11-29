@@ -12,9 +12,9 @@ This standing instruction is the ask. Do not wait for another "commit" or "open 
 Before the first edit:
 
 1. Fetch `origin`. If this folder is on a clean `main`, pull.
-2. A new agent runs `git checkout -b tambykojak/FOLDER/<short> origin/main`. That creates the branch and checks it out. `FOLDER` is the addon folder name when the change is one addon. Use `Addons` for `Common`, `Libs`, or more than one addon. Use `tkam` for the Windows app, `tkam.com` for the web app, and `tkam` when both change. `<short>` is a few words for the change. Do not add a random id.
-3. Then run `git push -fu origin HEAD` or `git push -fu origin tambykojak/FOLDER/<short>`. The new branch must be on the remote.
-4. Edit on that branch.
+2. A cloud agent has its own machine and checkout. Branch from `origin/main` and edit in that checkout. Run `git checkout -b tambykojak/FOLDER/<short> origin/main`. `FOLDER` is the addon folder name when the change is one addon. Use `Addons` for `Common`, `Libs`, or more than one addon. Use `tkam` for the Windows app, `tkam.com` for the web app, and `tkam` when both change. `<short>` is a few words for the change. Do not add a random id. Do not create `.worktrees/` or a git worktree.
+3. A shared checkout, such as a local machine where this folder must stay on `main`, uses a worktree. `.worktrees/` is gitignored. Add the worktree from `origin/main`. Branch: `addon/<name>/<short>`, `tkam/<short>`, `web/<short>`, or `fix/<short>`. The folder uses hyphens, such as `.worktrees/addon-junkmaster-sell-junk`. Edit only inside that worktree.
+4. Then run `git push -fu origin HEAD` or `git push -fu origin tambykojak/FOLDER/<short>`. The new branch must be on the remote.
 
 A question or a plan does not get a branch. A change that spans turns stays on its branch. Unrelated addon, site, and app work each get their own branch.
 
