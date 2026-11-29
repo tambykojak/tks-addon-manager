@@ -3,6 +3,7 @@
     "dockerfile": "Dockerfile"
   },
   "install": ".cursor/install.sh",
+  "start": "true",
   "terminals": [
     {
       "name": "Site",
