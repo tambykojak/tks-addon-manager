@@ -5,7 +5,13 @@ ARG NODE_MAJOR=20
 ARG PNPM_VERSION=12.23.0
 
 ENV COREPACK_HOME=/usr/local/share/corepack \
-    COREPACK_INTEGRITY_KEYS=0
+    COREPACK_INTEGRITY_KEYS=0 \
+    TZ=America/New_York
+
+RUN apt-get update && apt-get install -y --no-install-recommends tzdata \
+    && ln -snf "/usr/share/zoneinfo/$TZ" /etc/localtime \
+    && echo "$TZ" > /etc/timezone \
+    && rm -rf /var/lib/apt/lists/*
 
 # Base tools, rsync for Scripts/wowf-addons-*.sh, and the WebKitGTK stack Tauri 2 links against.
 RUN apt-get update && apt-get install -y --no-install-recommends \
