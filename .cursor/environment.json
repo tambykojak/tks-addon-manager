@@ -1,0 +1,6 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "install": "(cd TKAM && pnpm install --frozen-lockfile) && (cd Web && pnpm install --frozen-lockfile) && cargo fetch --manifest-path TKAM/src-tauri/Cargo.toml"
+}
