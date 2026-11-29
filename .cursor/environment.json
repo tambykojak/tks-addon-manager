@@ -3,5 +3,11 @@
     "dockerfile": "Dockerfile"
   },
   "install": ".cursor/install.sh",
-  "start": ".cursor/start.sh"
+  "terminals": [
+    {
+      "name": "Site",
+      "command": "cd Web && pnpm dev",
+      "description": "Astro dev server for the site on port 4321"
+    }
+  ]
 }
