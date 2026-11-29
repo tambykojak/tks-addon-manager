@@ -28,7 +28,8 @@ Once a change is made:
 2. Rebase onto `origin/main` when the branch is behind. If the rebase conflicts, stop and name the files.
 3. Push with `git push -fu origin HEAD`. If a pull request is not already created, create it in draft. The title matches the commit. The body says what a player or the app can do now, and how to check it.
 
-Do not merge a change that is unfinished.
+4. Merge only through the pull request, with GitHub's **Rebase and merge**. Do not squash, and do not create a merge commit. Do not merge a change that is unfinished.
+5. If you can't merge (no merge tool, or the merge is rejected), leave the PR ready for review, report the blocker, and stop. Never push a change to `main` directly.
 
 ## Parallel agents
 
