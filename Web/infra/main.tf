@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.5"
+  required_version = ">= 1.6"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -13,17 +13,38 @@ provider "aws" {
 }
 
 locals {
-  domain = "tkmm.gg"
+  domain  = "tkam.gg"
+  domains = ["tkam.gg", "tkmm.gg"]
 }
 
 data "aws_caller_identity" "current" {}
 
+data "aws_region" "current" {}
+
 data "aws_route53_zone" "site" {
-  name = local.domain
+  for_each = toset(local.domains)
+  name     = each.key
 }
 
 resource "aws_s3_bucket" "site" {
+  bucket = "tkam-gg-${data.aws_caller_identity.current.account_id}"
+}
+
+# The site moved to the tkam bucket. The old bucket keeps its copy and is never deleted.
+resource "aws_s3_bucket" "legacy" {
   bucket = "tkmm-gg-${data.aws_caller_identity.current.account_id}"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "legacy" {
+  bucket                  = aws_s3_bucket.legacy.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
 
 resource "aws_s3_bucket_public_access_block" "site" {
@@ -51,8 +72,9 @@ resource "aws_cloudfront_function" "rewrite" {
 }
 
 resource "aws_acm_certificate" "site" {
-  domain_name       = local.domain
-  validation_method = "DNS"
+  domain_name               = local.domain
+  subject_alternative_names = [for d in local.domains : d if d != local.domain]
+  validation_method         = "DNS"
 
   lifecycle {
     create_before_destroy = true
@@ -68,7 +90,7 @@ resource "aws_route53_record" "cert" {
     }
   }
 
-  zone_id         = data.aws_route53_zone.site.zone_id
+  zone_id         = data.aws_route53_zone.site[each.key].zone_id
   name            = each.value.name
   type            = each.value.type
   records         = [each.value.record]
@@ -88,7 +110,7 @@ resource "aws_cloudfront_distribution" "site" {
   price_class         = "PriceClass_100"
   default_root_object = "index.html"
   http_version        = "http2and3"
-  aliases             = [local.domain]
+  aliases             = local.domains
 
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
@@ -148,10 +170,32 @@ resource "aws_s3_bucket_policy" "site" {
   depends_on = [aws_s3_bucket_public_access_block.site]
 }
 
+resource "aws_s3_bucket_policy" "legacy" {
+  bucket = aws_s3_bucket.legacy.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "AllowCloudFront"
+      Effect    = "Allow"
+      Principal = { Service = "cloudfront.amazonaws.com" }
+      Action    = "s3:GetObject"
+      Resource  = "${aws_s3_bucket.legacy.arn}/*"
+      Condition = {
+        StringEquals = {
+          "AWS:SourceArn" = aws_cloudfront_distribution.site.arn
+        }
+      }
+    }]
+  })
+
+  depends_on = [aws_s3_bucket_public_access_block.legacy]
+}
+
 resource "aws_route53_record" "site_ipv4" {
-  zone_id = data.aws_route53_zone.site.zone_id
-  name    = local.domain
-  type    = "A"
+  for_each = toset(local.domains)
+  zone_id  = data.aws_route53_zone.site[each.key].zone_id
+  name     = each.key
+  type     = "A"
 
   alias {
     name                   = aws_cloudfront_distribution.site.domain_name
@@ -161,9 +205,10 @@ resource "aws_route53_record" "site_ipv4" {
 }
 
 resource "aws_route53_record" "site_ipv6" {
-  zone_id = data.aws_route53_zone.site.zone_id
-  name    = local.domain
-  type    = "AAAA"
+  for_each = toset(local.domains)
+  zone_id  = data.aws_route53_zone.site[each.key].zone_id
+  name     = each.key
+  type     = "AAAA"
 
   alias {
     name                   = aws_cloudfront_distribution.site.domain_name
@@ -180,6 +225,6 @@ output "distribution_id" {
   value = aws_cloudfront_distribution.site.id
 }
 
-output "url" {
-  value = "https://${local.domain}"
+output "urls" {
+  value = [for d in local.domains : "https://${d}"]
 }

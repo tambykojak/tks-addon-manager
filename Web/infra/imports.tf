@@ -1,16 +1,41 @@
+moved {
+  from = aws_route53_record.site_ipv4
+  to   = aws_route53_record.site_ipv4["tkmm.gg"]
+}
+
+moved {
+  from = aws_route53_record.site_ipv6
+  to   = aws_route53_record.site_ipv6["tkmm.gg"]
+}
+
+import {
+  to = aws_s3_bucket.legacy
+  id = "tkmm-gg-154086025418"
+}
+
+import {
+  to = aws_s3_bucket_public_access_block.legacy
+  id = "tkmm-gg-154086025418"
+}
+
+import {
+  to = aws_s3_bucket_policy.legacy
+  id = "tkmm-gg-154086025418"
+}
+
 import {
   to = aws_s3_bucket.site
-  id = "tkmm-gg-154086025418"
+  id = "tkam-gg-154086025418"
 }
 
 import {
   to = aws_s3_bucket_public_access_block.site
-  id = "tkmm-gg-154086025418"
+  id = "tkam-gg-154086025418"
 }
 
 import {
   to = aws_s3_bucket_policy.site
-  id = "tkmm-gg-154086025418"
+  id = "tkam-gg-154086025418"
 }
 
 import {
@@ -30,12 +55,12 @@ import {
 
 import {
   to = aws_acm_certificate.site
-  id = "arn:aws:acm:us-east-1:154086025418:certificate/23f4150c-9e52-48e8-b03b-33b431e294b3"
+  id = "arn:aws:acm:${data.aws_region.current.name}:154086025418:certificate/c40370b0-d3ec-4a83-97e2-e3b4a2393877"
 }
 
 import {
   to = aws_acm_certificate_validation.site
-  id = "arn:aws:acm:us-east-1:154086025418:certificate/23f4150c-9e52-48e8-b03b-33b431e294b3"
+  id = "arn:aws:acm:${data.aws_region.current.name}:154086025418:certificate/c40370b0-d3ec-4a83-97e2-e3b4a2393877"
 }
 
 import {
@@ -44,11 +69,26 @@ import {
 }
 
 import {
-  to = aws_route53_record.site_ipv4
+  to = aws_route53_record.cert["tkam.gg"]
+  id = "Z047262413UX8JP81FAXA__41d97ff389012ce91ba498d92baf4db6.tkam.gg_CNAME"
+}
+
+import {
+  to = aws_route53_record.site_ipv4["tkmm.gg"]
   id = "Z07684061Y1614B6FDOO2_tkmm.gg_A"
 }
 
 import {
-  to = aws_route53_record.site_ipv6
+  to = aws_route53_record.site_ipv6["tkmm.gg"]
   id = "Z07684061Y1614B6FDOO2_tkmm.gg_AAAA"
+}
+
+import {
+  to = aws_route53_record.site_ipv4["tkam.gg"]
+  id = "Z047262413UX8JP81FAXA_tkam.gg_A"
+}
+
+import {
+  to = aws_route53_record.site_ipv6["tkam.gg"]
+  id = "Z047262413UX8JP81FAXA_tkam.gg_AAAA"
 }
