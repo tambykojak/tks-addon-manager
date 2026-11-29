@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends tzdata \
     && echo "$TZ" > /etc/timezone \
     && rm -rf /var/lib/apt/lists/*
 
-# Solid lime (#32CD32) desktop. The platform rewrites the per-user xfce4-desktop.xml and sets a
-# random last-image on every desktop start; locked system properties outrank both.
+# Solid desktop color from the GitHub repo name (see xfce4-desktop.xml). Locked system
+# properties outrank the platform's per-user rewrite and desktop-init last-image.
 COPY xfce4-desktop.xml /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
 
 # Base tools, rsync for Scripts/wowf-addons-*.sh, and the WebKitGTK stack Tauri 2 links against.

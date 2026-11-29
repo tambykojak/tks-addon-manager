@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Solid desktop color derived from the GitHub repo name tks-addon-manager.
+     SHA-256(name) → HSL (hue full range, sat 55–80%, light 40–55%) → RGB, then
+     round each channel to 8-bit. Result: #D01886. Locked so desktop-init cannot overwrite. -->
 <channel name="xfce4-desktop" version="1.0">
   <property name="backdrop" type="empty">
     <property name="screen0" type="empty">
@@ -7,9 +10,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -17,9 +20,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -27,9 +30,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -37,9 +40,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -49,9 +52,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -59,9 +62,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -69,9 +72,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -79,9 +82,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -91,9 +94,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -101,9 +104,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -111,9 +114,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
@@ -121,9 +124,9 @@
           <property name="color-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="image-style" type="int" value="0" locked="root;ubuntu"/>
           <property name="rgba1" type="array" locked="root;ubuntu">
-            <value type="double" value="0.196078"/>
-            <value type="double" value="0.803922"/>
-            <value type="double" value="0.196078"/>
+            <value type="double" value="0.815686"/>
+            <value type="double" value="0.094118"/>
+            <value type="double" value="0.525490"/>
             <value type="double" value="1.000000"/>
           </property>
         </property>
