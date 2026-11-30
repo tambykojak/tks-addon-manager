@@ -17,3 +17,8 @@ fi
 (cd TKAM && pnpm install --frozen-lockfile)
 (cd Web && pnpm install --frozen-lockfile)
 cargo fetch --manifest-path TKAM/src-tauri/Cargo.toml
+
+# Tauri checks its bundled Outputs/ resource at compile time. Building the debug app here
+# keeps the TKAM terminal's first `tauri dev` from compiling every crate on boot.
+(cd TKAM && pnpm bundle-addons)
+cargo build --manifest-path TKAM/src-tauri/Cargo.toml
