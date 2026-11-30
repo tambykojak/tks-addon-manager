@@ -4,7 +4,7 @@
   font-size: 16px;
   line-height: 1.5;
   color: #e8e3d6;
-  background: #641220;
+  background: linear-gradient(to bottom, #7c2d12, #9f1239, #4a1942);
 }
 
 * {
