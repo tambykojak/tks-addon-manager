@@ -1,4 +1,7 @@
-FROM ubuntu:24.04
+FROM public.ecr.aws/k0i0n2g5/cursorenvironments/universal:default-8e764ce
+
+# That image ends as ubuntu. The installs below write to /etc and /usr.
+USER root
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG NODE_MAJOR=20
