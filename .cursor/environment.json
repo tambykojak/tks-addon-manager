@@ -3,9 +3,15 @@
     "dockerfile": "Dockerfile"
   },
   "install": ".cursor/install.sh",
+  "start": "bash .cursor/start.sh",
   "terminals": [
     {
-      "name": "Site",
+      "name": "TKAM",
+      "command": "cd TKAM && pnpm dev",
+      "description": "Tauri dev app for TKAM, bundling freshly built addons from Outputs/"
+    },
+    {
+      "name": "Web",
       "command": "cd Web && pnpm dev",
       "description": "Astro dev server for the site on port 4321"
     }
