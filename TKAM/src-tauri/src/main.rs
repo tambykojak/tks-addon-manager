@@ -2,10 +2,14 @@
 
 mod addons;
 
-use tauri::{LogicalSize, Manager};
+use std::sync::atomic::{AtomicBool, Ordering};
+
+use tauri::{webview::PageLoadEvent, LogicalSize, Manager};
 
 /// Share of the primary monitor's width the window opens at.
 const WIDTH_FRACTION: f64 = 0.5;
+
+static CENTERED: AtomicBool = AtomicBool::new(false);
 
 fn main() {
     tauri::Builder::default()
@@ -22,10 +26,15 @@ fn main() {
                         .map(|s| s.height as f64 / window.scale_factor().unwrap_or(1.0))
                         .unwrap_or(700.0);
                     let _ = window.set_size(LogicalSize::new(screen_width * WIDTH_FRACTION, height));
-                    let _ = window.center();
                 }
             }
             Ok(())
+        })
+        // Centering in setup is ignored on X11 because the window is not mapped yet.
+        .on_page_load(|webview, payload| {
+            if payload.event() == PageLoadEvent::Finished && !CENTERED.swap(true, Ordering::Relaxed) {
+                let _ = webview.window().center();
+            }
         })
         .invoke_handler(tauri::generate_handler![
             addons::list_bundled_addons,
