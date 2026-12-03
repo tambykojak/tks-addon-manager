@@ -38,10 +38,14 @@ RUN mkdir -p /etc/apt/keyrings \
     && rm -rf /var/lib/apt/lists/*
 
 # pnpm 12.23.0, the version pinned by packageManager in TKAM/package.json and Web/package.json.
-# Corepack's cache lives in a shared directory so the ubuntu user can use it.
+# Corepack's cache lives in a shared directory. `pnpm --version` makes pnpm download its native
+# binary now, as root, so no runtime download is needed. Then the cache is handed to ubuntu,
+# because the install step runs as ubuntu and would otherwise hit EACCES on the root-owned cache.
 ENV COREPACK_HOME=/usr/local/share/corepack
 RUN corepack enable \
-    && corepack prepare pnpm@12.23.0 --activate
+    && corepack prepare pnpm@12.23.0 --activate \
+    && pnpm --version \
+    && chown -R ubuntu:ubuntu /usr/local/share/corepack
 
 # Rust stable, the toolchain .github/workflows/tkam-build.yml installs. The repo pins no version.
 # Owned by ubuntu so cargo can write its registry cache during install and dev.
