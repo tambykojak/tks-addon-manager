@@ -27,7 +27,8 @@ wait_for_window() {
   return 1
 }
 
-# Waits for the site on port 4321, then opens it in the default browser and leaves it open.
+# Waits for the site on port 4321, then opens it in Chrome and leaves it open. Uses the
+# google-chrome wrapper when present: xdg-open bypasses its first-run and default-browser flags.
 open_site() {
   local deadline
   deadline=$((SECONDS + 900))
@@ -38,7 +39,11 @@ open_site() {
     fi
     sleep 1
   done
-  xdg-open "http://localhost:4321" >/dev/null 2>&1 &
+  if command -v google-chrome >/dev/null 2>&1; then
+    google-chrome "http://localhost:4321" >/dev/null 2>&1 &
+  else
+    xdg-open "http://localhost:4321" >/dev/null 2>&1 &
+  fi
   echo "opened: http://localhost:4321"
 }
 
