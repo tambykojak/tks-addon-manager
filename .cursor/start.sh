@@ -8,6 +8,19 @@ set -euo pipefail
 
 echo "start: no background services required"
 
+# Update the default branch on every agent start. Fast-forward only: never merge, rebase, or
+# switch branches. A failure is logged and the script keeps going so the desktop still starts.
+git fetch --quiet origin || echo "start: git fetch failed"
+DEFAULT_BRANCH=$(git remote show origin 2>/dev/null | sed -n 's/^ *HEAD branch: //p' || true)
+if [ -z "$DEFAULT_BRANCH" ]; then
+  echo "start: could not find the default branch"
+elif [ "$(git branch --show-current)" = "$DEFAULT_BRANCH" ]; then
+  git pull --ff-only --quiet origin "$DEFAULT_BRANCH" || echo "start: could not fast-forward $DEFAULT_BRANCH"
+else
+  # Not on the default branch, so update its local ref without changing the checkout.
+  git fetch --quiet origin "$DEFAULT_BRANCH:$DEFAULT_BRANCH" || echo "start: could not update local $DEFAULT_BRANCH"
+fi
+
 # Waits for the window matching $1 (an xdotool name regex), then minimizes it.
 wait_for_window() {
   local pattern="$1" deadline ids id
