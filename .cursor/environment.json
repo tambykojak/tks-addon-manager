@@ -1,0 +1,29 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "tkam",
+      "command": "cd TKAM && pnpm dev",
+      "description": "TK's Addon Manager: bundles addons, then runs the Tauri app with the Vite dev server on port 1420"
+    },
+    {
+      "name": "web",
+      "command": "cd Web && pnpm dev",
+      "description": "tkam-site: Astro dev server on port 4321"
+    }
+  ],
+  "ports": [
+    {
+      "name": "tkam",
+      "port": 1420
+    },
+    {
+      "name": "web",
+      "port": 4321
+    }
+  ]
+}
