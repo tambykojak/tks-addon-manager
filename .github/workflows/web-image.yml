@@ -1,0 +1,79 @@
+name: Web image
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "Web/**"
+      - "Addons/**"
+      - ".dockerignore"
+      - ".github/workflows/web-image.yml"
+  pull_request:
+    paths:
+      - "Web/**"
+      - "Addons/**"
+      - ".dockerignore"
+      - ".github/workflows/web-image.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  AWS_ROLE_ARN: arn:aws:iam::154086025418:role/tkam-web-github-actions
+  ECR_REPOSITORY: tkam-web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Pull requests only verify that the image builds. Pushing needs the OIDC token,
+    # which the role trusts for main only.
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Configure AWS credentials
+        if: github.event_name != 'pull_request'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        if: github.event_name != 'pull_request'
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Image tags
+        id: meta
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            echo "tags=tkam-web:pr-${{ github.event.number }}" >> "$GITHUB_OUTPUT"
+          else
+            image="$REGISTRY/$ECR_REPOSITORY"
+            printf 'tags<<EOF\n%s\n%s\nEOF\n' "$image:${GITHUB_SHA}" "$image:latest" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and push image (push skipped on pull requests)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Web/Dockerfile
+          platforms: linux/amd64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
