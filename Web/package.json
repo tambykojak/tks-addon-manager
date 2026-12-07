@@ -8,8 +8,7 @@
     "prebuild": "node scripts/pack.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "deploy": "pnpm build && node scripts/deploy.mjs"
+    "preview": "astro preview"
   },
   "dependencies": {
     "astro": "^5.16.0"
