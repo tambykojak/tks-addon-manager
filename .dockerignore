@@ -1,0 +1,10 @@
+*
+!Addons
+!Web
+Web/node_modules
+Web/dist
+Web/.astro
+Web/public/icons
+Web/public/screenshots
+Web/public/downloads
+**/.DS_Store
